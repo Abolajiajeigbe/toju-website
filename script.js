@@ -13,10 +13,9 @@ burger?.addEventListener('click', () => {
 // This uses the public "anon" key, which is safe to ship in client-side code:
 // what it's allowed to do is governed by Row Level Security policies on the
 // `waitlist` table (insert-only for anon), not by keeping this key secret.
-// TODO: fill these in once confirmed — project URL from Supabase Settings > API,
-// and the "anon" / "public" key from the same page (never the service_role key).
-const SUPABASE_URL = 'https://nbdikagvymbzrssvlwoe.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_CNbUWoJb3aUL31HA7qk0qg_6Kk0fzgn';
+// Project URL and publishable key of the Canadian project (never the service_role key).
+const SUPABASE_URL = 'https://windfzhsedcdceuvpjxm.supabase.co'; // TOJU Health CA (Canada Central)
+const SUPABASE_ANON_KEY = 'sb_publishable_gTfbenNBSQl8YFzfcQigXw_ennves5m';
 
 const form = document.getElementById('waitlistForm');
 const status = document.getElementById('waitlistStatus');
