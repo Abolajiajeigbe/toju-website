@@ -16,6 +16,8 @@ SRC = ROOT / "_src"
 SITE = "https://toju.health"
 APP = "https://app.toju.health"
 EMAIL = "abolaji@toju.health"
+LINKEDIN = "https://www.linkedin.com/company/toju-health/"
+INSTAGRAM = "https://www.instagram.com/tojuhealth/"
 
 PAGES = {
     # slug: (file name, title, description, body source)
@@ -82,6 +84,7 @@ ORG = {
     "email": EMAIL,
     "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},
     "description": "Health information management and family care coordination platform.",
+    "sameAs": [LINKEDIN, INSTAGRAM],
 }
 
 
@@ -162,6 +165,8 @@ def footer():
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <span>Toronto, Canada</span>
       <a href="{APP}">Sign in to Toju</a>
+      <a href="{LINKEDIN}">LinkedIn</a>
+      <a href="{INSTAGRAM}">Instagram</a>
     </div>
   </div>
   <div class="wrap footer__base">

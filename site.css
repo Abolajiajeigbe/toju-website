@@ -297,3 +297,5 @@ p + p { margin-top: var(--s2); }
   .founder img { max-width: 280px; }
   .footer__grid { grid-template-columns: 1fr; gap: var(--s4); }
 }
+
+.device__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
