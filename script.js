@@ -1,31 +1,56 @@
-// Toju Health — site interactions
-document.getElementById('year').textContent = new Date().getFullYear();
+// Toju Health — site interactions (no tracking, no third-party scripts)
 
-// Mobile nav toggle
-const burger = document.getElementById('navBurger');
-const navLinks = document.getElementById('navLinks');
-burger?.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('is-open');
-  burger.setAttribute('aria-expanded', String(open));
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+
+// Mobile menu
+const toggle = document.getElementById('navToggle');
+const menu = document.getElementById('navMenu');
+toggle?.addEventListener('click', () => {
+  const open = menu.classList.toggle('is-open');
+  toggle.setAttribute('aria-expanded', String(open));
+});
+menu?.addEventListener('click', (e) => {
+  if (e.target.closest('a') && menu.classList.contains('is-open')) {
+    menu.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
 });
 
-// Waitlist form — wired to Supabase.
-// This uses the public "anon" key, which is safe to ship in client-side code:
-// what it's allowed to do is governed by Row Level Security policies on the
-// `waitlist` table (insert-only for anon), not by keeping this key secret.
-// Project URL and publishable key of the Canadian project (never the service_role key).
+// Shared validation: marks invalid fields and returns the first one.
+function validate(form) {
+  let first = null;
+  form.querySelectorAll('input, select, textarea').forEach((el) => {
+    const ok = el.checkValidity();
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (!ok && !first) first = el;
+  });
+  return first;
+}
+
+// Beta waitlist — sends to the waitlist table in the Canadian Supabase project.
+// The publishable key is safe in client code: Row Level Security allows
+// anonymous inserts into `waitlist` only. Never put the service_role key here.
 const SUPABASE_URL = 'https://windfzhsedcdceuvpjxm.supabase.co'; // TOJU Health CA (Canada Central)
 const SUPABASE_ANON_KEY = 'sb_publishable_gTfbenNBSQl8YFzfcQigXw_ennves5m';
 
-const form = document.getElementById('waitlistForm');
-const status = document.getElementById('waitlistStatus');
+const waitlist = document.getElementById('waitlistForm');
+const wStatus = document.getElementById('waitlistStatus');
 
-form?.addEventListener('submit', async (e) => {
+waitlist?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const email = form.email.value.trim();
-  if (!email) return;
-
-  status.textContent = 'Adding you to the list…';
+  const bad = validate(waitlist);
+  if (bad) {
+    wStatus.textContent = bad.type === 'email'
+      ? 'Enter a valid email address.'
+      : 'Choose an answer for each required question.';
+    bad.focus();
+    return;
+  }
+  const email = waitlist.email.value.trim();
+  const button = waitlist.querySelector('button[type="submit"]');
+  button.disabled = true;
+  wStatus.textContent = 'Adding you to the list…';
 
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
@@ -38,24 +63,48 @@ form?.addEventListener('submit', async (e) => {
       },
       body: JSON.stringify({
         email,
-        lives_in: form.lives_in.value,
-        cares_for: form.cares_for.value,
-        cares_for_location: form.cares_for_location.value,
-        heard_from: form.heard_from.value
+        lives_in: waitlist.lives_in.value || null,
+        cares_for: waitlist.cares_for.value || null,
+        cares_for_location: waitlist.cares_for_location.value || null,
+        heard_from: waitlist.heard_from.value || null
       })
     });
 
     if (res.ok) {
-      status.textContent = `You're on the list. We'll email ${email} when your beta spot opens.`;
-      form.reset();
+      wStatus.textContent = `You're on the list. We'll email ${email} when your beta place is ready.`;
+      waitlist.reset();
     } else if (res.status === 409) {
-      // unique constraint on email — they already signed up
-      status.textContent = `You're already on the list — we'll email ${email} when your beta spot opens.`;
-      form.reset();
+      wStatus.textContent = `${email} is already on the list. We'll email you when your beta place is ready.`;
+      waitlist.reset();
     } else {
-      status.textContent = "Something went wrong — mind trying again in a moment?";
+      wStatus.textContent = "We couldn't add you just now. Please try again in a moment.";
     }
   } catch (err) {
-    status.textContent = "Something went wrong — mind trying again in a moment?";
+    wStatus.textContent = "We couldn't reach our server. Check your connection and try again.";
+  } finally {
+    button.disabled = false;
   }
+});
+
+// Partner and contact forms — open the visitor's email app with the message.
+document.querySelectorAll('form[data-mailto]').forEach((form) => {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = form.querySelector('.form__status');
+    const bad = validate(form);
+    if (bad) {
+      status.textContent = bad.type === 'email'
+        ? 'Enter a valid email address.'
+        : 'Fill in each field before sending.';
+      bad.focus();
+      return;
+    }
+    const lines = [];
+    form.querySelectorAll('input, select, textarea').forEach((el) => {
+      lines.push(`${el.name}: ${el.value.trim()}`);
+    });
+    const url = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(lines.join('\n\n'))}`;
+    window.location.href = url;
+    status.textContent = `Your email app should open with your message. If it doesn't, email ${form.dataset.mailto}.`;
+  });
 });

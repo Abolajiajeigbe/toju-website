@@ -1,0 +1,76 @@
+<main id="main">
+
+<section class="pagehero">
+  <div class="wrap pagehero__grid">
+    <div>
+      <h1>Better healthcare, together.</h1>
+      <p class="lede">We are exploring partnerships with organizations working to make healthcare more accessible and connected.</p>
+      <div class="actions"><a href="#inquiry" class="btn btn--primary">Explore a partnership</a></div>
+    </div>
+    <div class="pagehero__media">
+      <img src="/assets/toju-healthcare-partner-700.webp" srcset="/assets/toju-healthcare-partner-480.webp 480w, /assets/toju-healthcare-partner-700.webp 700w" sizes="(max-width: 900px) 100vw, 46vw" width="700" height="464" alt="A doctor with a tablet talks with an older patient" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div><h2>Who we want to work with</h2><p class="lede">Organizations we would like to explore working with.</p></div>
+    <ul class="tags">
+      <li>Healthcare providers</li><li>Community clinics</li><li>Nonprofit organizations</li><li>Home-care providers</li><li>Diaspora healthcare organizations</li><li>Health insurers</li><li>Community health initiatives</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--ivory">
+  <div class="wrap">
+    <div class="section__head"><h2>What a partnership could offer</h2></div>
+    <div class="caps caps--4">
+      <div class="cap"><h3>Continuity of care</h3><p>Help individuals maintain accessible health histories beyond consultations.</p></div>
+      <div class="cap"><h3>Family involvement</h3><p>Support authorized family participation in healthcare coordination.</p></div>
+      <div class="cap"><h3>Patient empowerment</h3><p>Help people organize and access their health information.</p></div>
+      <div class="cap"><h3>Community impact</h3><p>Explore ways to make health information management more accessible.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <h2>Help shape a better-connected healthcare experience.</h2>
+    </div>
+    <div>
+      <p class="lede">We would welcome a conversation about a pilot with your organization. We are open to exploring no-cost pilot arrangements with selected organizations, subject to mutual agreement and operational readiness.</p>
+      <p class="muted">People who join through a pilot own their own records. Partner organizations do not receive access to individuals' health information.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--green-light" id="inquiry">
+  <div class="wrap join__grid">
+    <div>
+      <h2>Start a conversation</h2>
+      <p class="lede">Tell us about your organization. Please do not include any medical information or patient records.</p>
+    </div>
+    <form class="form" id="partnerForm" data-mailto="{{EMAIL}}" data-subject="Partnership inquiry" novalidate>
+      <div class="form__grid">
+        <div class="field"><label for="p-name">Full name</label><input id="p-name" name="Full name" autocomplete="name" required></div>
+        <div class="field"><label for="p-org">Organization</label><input id="p-org" name="Organization" autocomplete="organization" required></div>
+        <div class="field"><label for="p-email">Work email</label><input id="p-email" type="email" name="Work email" autocomplete="email" required></div>
+        <div class="field"><label for="p-type">Organization type</label>
+          <select id="p-type" name="Organization type" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Healthcare provider</option><option>Community clinic</option><option>Nonprofit</option><option>Home-care provider</option><option>Diaspora healthcare organization</option><option>Health insurer</option><option>Community health initiative</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="p-country">Country</label><input id="p-country" name="Country" autocomplete="country-name" required></div>
+        <div class="field field--full"><label for="p-msg">Message</label><textarea id="p-msg" name="Message" rows="5" required></textarea></div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Send inquiry</button>
+      <p class="form__status" role="status" aria-live="polite"></p>
+      <p class="form__note">Sending opens your email app with your message addressed to {{EMAIL}}. You can also email us directly.</p>
+    </form>
+  </div>
+</section>
+
+</main>
