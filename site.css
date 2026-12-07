@@ -299,3 +299,7 @@ p + p { margin-top: var(--s2); }
 }
 
 .device__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.devices--steps { grid-template-columns: repeat(3, 1fr); max-width: 860px; align-items: start; margin-bottom: 0; }
+@media (max-width: 760px) { .devices--steps { grid-template-columns: 1fr; max-width: 260px; } .devices--steps .device { display: block !important; } }
+.devices--steps { max-width: none; margin: 0; gap: var(--s5); }
+.devices--steps .device { max-width: 240px; }
