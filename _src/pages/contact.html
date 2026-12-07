@@ -1,0 +1,39 @@
+<main id="main">
+
+<section class="pagehero pagehero--text">
+  <div class="wrap">
+    <h1>Contact us</h1>
+    <p class="lede">Questions about the beta, partnerships or our vision? We read every message.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap join__grid">
+    <div class="contact__info">
+      <h2 class="h3">Email</h2>
+      <p><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+      <h2 class="h3">Location</h2>
+      <p>Toronto, Canada</p>
+      <h2 class="h3">Privacy requests</h2>
+      <p>Email our privacy officer at the address above. Please don't include health information in your first message.</p>
+    </div>
+    <form class="form" id="contactForm" data-mailto="{{EMAIL}}" data-subject="Message from toju.health" novalidate>
+      <div class="form__grid">
+        <div class="field"><label for="c-name">Full name</label><input id="c-name" name="Full name" autocomplete="name" required></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="Email" autocomplete="email" required></div>
+        <div class="field field--full"><label for="c-topic">Topic</label>
+          <select id="c-topic" name="Topic" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>The beta</option><option>Partnerships</option><option>Investors and funders</option><option>Media</option><option>Something else</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="c-msg">Message</label><textarea id="c-msg" name="Message" rows="6" required></textarea></div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Send message</button>
+      <p class="form__status" role="status" aria-live="polite"></p>
+      <p class="form__note">Sending opens your email app with your message addressed to {{EMAIL}}. Please don't include health information.</p>
+    </form>
+  </div>
+</section>
+
+</main>

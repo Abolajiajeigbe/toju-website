@@ -3,324 +3,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toju Health — Your health records, in your hands</title>
-<meta name="description" content="Toju keeps lab results, prescriptions and clinic notes in one secure record you own, and lets you share it with the family you choose. Closing the gaps in Africa's healthcare, starting with your health record.">
-<meta property="og:title" content="Toju Health — Your health records, in your hands">
-<meta property="og:description" content="One secure health record you own, shared with the family you choose. Affordable care at your fingertips.">
+<title>Toju Health | Connected care for individuals and families</title>
+<meta name="description" content="Organize health records, manage personal health information and coordinate care with loved ones across borders. Discover Toju Health and join our beta.">
+<link rel="canonical" href="https://toju.health/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://toju.health">
-<meta name="theme-color" content="#0E3B34">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230E3B34%22/><path d=%22M30 38h40M50 38v34M38 72h24%22 stroke=%22%23E2B44B%22 stroke-width=%228%22 stroke-linecap=%22round%22/></svg>">
-<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<meta property="og:site_name" content="Toju Health">
+<meta property="og:title" content="Toju Health | Connected care for individuals and families">
+<meta property="og:description" content="Organize health records, manage personal health information and coordinate care with loved ones across borders. Discover Toju Health and join our beta.">
+<meta property="og:url" content="https://toju.health/">
+<meta property="og:image" content="https://toju.health/assets/toju-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#193C32">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/toju-logo-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Toju Health", "url": "https://toju.health", "logo": "https://toju.health/assets/toju-logo-512.png", "email": "abolaji@toju.health", "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"}, "description": "Health information management and family care coordination platform.", "sameAs": ["https://www.linkedin.com/company/toju-health/", "https://www.instagram.com/tojuhealth/"]}</script>
 </head>
-<body id="top">
+<body class="page-index">
 <a class="skip" href="#main">Skip to content</a>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></g></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></g></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></g></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-timeline" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4v16"/><circle cx="6" cy="7" r="2" fill="currentColor"/><circle cx="6" cy="17" r="2" fill="currentColor"/><path d="M11 7h9M11 17h9M11 12h6"/></g></symbol>
-    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.6 3.2-5.5 6-5.5s5.2 1.9 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.6"/></g></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 9v6M9 12h6"/></g></symbol>
-    <symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></g></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 018 0V10"/></g></symbol>
-  </defs>
-</svg>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-records" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.6 3.2-5.5 6-5.5s5.2 1.9 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.3.2 4 1.9 4.5 4.6"/></g></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+<symbol id="i-timeline" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 4v16"/><circle cx="6" cy="7" r="1.8"/><circle cx="6" cy="17" r="1.8"/><path d="M11 7h9M11 12h6M11 17h9"/></g></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 10h8M8 14h5"/></g></symbol>
+<symbol id="i-profile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="11" r="2.4"/><path d="M5.8 16.5c.7-1.6 1.8-2.4 3.2-2.4s2.5.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></g></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 9v6M9 12h6"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
 <header class="nav">
   <div class="wrap nav__inner">
-    <a href="#top" class="logo" aria-label="Toju Health, home">
-      <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0E3B34"/><path d="M12 15.5H28M20 15.5V29M15 29H25" stroke="#E2B44B" stroke-width="3.2" stroke-linecap="round"/></svg>
-      Toju <span>Health</span>
-    </a>
-    <nav class="nav__links" id="navLinks" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#vision">Our vision</a>
-      <a href="#partners">Partners</a>
-      <a href="#faq">FAQ</a>
+    <a href="/" class="logo" aria-label="Toju Health home"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#163A47"/><path d="M12 15.5H28M20 15.5V29M15 29H25" stroke="#E8C468" stroke-width="3.2" stroke-linecap="round"/></svg><span class="logo__word">Toju <span>Health</span></span></a>
+    <nav class="nav__menu" id="navMenu" aria-label="Main">
+      <a href="/product">Product</a>
+      <a href="/partners">Partners</a>
+      <a href="/about">About</a>
+      <a href="/#waitlist" class="btn btn--primary nav__join">Join the beta</a>
     </nav>
-    <a href="#join" class="btn btn--primary nav__cta">Join the beta</a>
-    <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
-
 <main id="main">
 
-  <section class="hero">
-    <div class="wrap hero__inner">
-      <div>
-        <h1>Your health records, in your hands.</h1>
-        <p class="lede">Toju keeps lab results, prescriptions and clinic notes in one secure record you own. Share it with the family you choose, whether they're in Lagos or Toronto.</p>
-        <div class="hero__actions">
-          <a href="#join" class="btn btn--primary">Join the beta</a>
-          <a href="#how" class="btn btn--ghost">See how it works</a>
-        </div>
-        <ul class="hero__facts">
-          <li><svg width="18" height="18"><use href="#i-check"/></svg>Free during the closed beta</li>
-          <li><svg width="18" height="18"><use href="#i-check"/></svg>Stored in Canada</li>
-          <li><svg width="18" height="18"><use href="#i-check"/></svg>Never sold</li>
-        </ul>
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">CARE WITHOUT BORDERS</p>
+      <h1>Closer to the people you care for.</h1>
+      <p class="lede">Manage health records and coordinate care with your loved ones, wherever life takes you.</p>
+      <div class="actions">
+        <a href="#waitlist" class="btn btn--primary">Join the beta</a>
+        <a href="/partners" class="btn btn--secondary">Partner with us</a>
       </div>
-
-      <div class="scene" role="img" aria-label="Illustration: a lab photo, a voice note and a prescription from a chat become one dated health record">
-        <div class="scrap scrap--1"><span class="scrap__icon"><svg width="20" height="20"><use href="#i-image"/></svg></span><span><b>IMG_4021.jpg</b><i>Family chat, 11:42 pm</i></span></div>
-        <div class="scrap scrap--2"><span class="scrap__icon"><svg width="20" height="20"><use href="#i-mic"/></svg></span><span><b>Voice note, 0:47</b><i>From your sister</i></span></div>
-        <div class="scrap scrap--3"><span class="scrap__icon"><svg width="20" height="20"><use href="#i-file"/></svg></span><span><b>scan_0032.pdf</b><i>Downloads</i></span></div>
-        <div class="scrap scrap--4"><span class="scrap__icon"><svg width="20" height="20"><use href="#i-chat"/></svg></span><span><b>"Is this the latest one?"</b><i>Family chat</i></span></div>
-        <div class="record">
-          <div class="record__head"><strong>Mum's health record</strong><span>4 records</span></div>
-          <ol>
-            <li><span><b>Full blood count</b><em>Lab result · Clinic in Ikeja</em></span><time>Feb 20</time></li>
-            <li><span><b>Blood pressure check</b><em>Clinic note</em></span><time>Feb 14</time></li>
-            <li><span><b>Amlodipine 5 mg</b><em>Prescription</em></span><time>Feb 14</time></li>
-            <li><span><b>Cholesterol panel</b><em>Lab result</em></span><time>Nov 3</time></li>
-          </ol>
-          <div class="record__foot"><svg width="16" height="16"><use href="#i-lock"/></svg>Shared with 2 family members</div>
-        </div>
-      </div>
+      <p class="hero__note">Now welcoming early users through a closed beta.</p>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Health histories get lost in chats, folders and memory.</h2>
-        <p class="lede">When a new doctor asks for the last result, nobody can find it. Tests are repeated, and the people who care are left guessing.</p>
-      </div>
-      <div class="figures">
-        <div class="figure">
-          <strong>7 in 10</strong>
-          <p>people we surveyed weren't confident they could find a family member's health history when it mattered.</p>
-          <cite>Toju survey of 51 people, 2026</cite>
-        </div>
-        <div class="figure">
-          <strong>1 : 5,000</strong>
-          <p>doctors to patients in Nigeria, so records and follow-up often fall through the cracks.</p>
-          <cite>Nigeria Health Watch, 2025</cite>
-        </div>
-        <div class="figure">
-          <strong>23%</strong>
-          <p>of the world's disease burden is carried by Africa, with about 1% of global health spending.</p>
-          <cite>Asbu et al., 2016</cite>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--leaf" id="how">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>How Toju works</h2>
-        <p class="lede">Use it for your own health, or help someone you love once they say yes.</p>
-      </div>
-      <ol class="steps">
-        <li><h3>Upload what you have</h3><p>Take a photo or add a PDF or Word file: a lab result, a prescription, a clinic note.</p></li>
-        <li><h3>Check the details</h3><p>Toju reads the title, date and provider. You confirm them before anything is saved.</p></li>
-        <li><h3>Share with family</h3><p>Invite the people you trust to view or help. Remove anyone, any time.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Everything in one place, ready when you need it</h2>
-      </div>
-      <div class="features">
-        <div class="feature">
-          <span class="feature__icon"><svg width="24" height="24"><use href="#i-timeline"/></svg></span>
-          <div><h3>One timeline</h3><p>Every record in date order. Find a result from two years ago in seconds.</p></div>
-        </div>
-        <div class="feature">
-          <span class="feature__icon"><svg width="24" height="24"><use href="#i-people"/></svg></span>
-          <div><h3>Family, with clear roles</h3><p>Viewers can read and download. Coordinators can also add records. You stay the owner.</p></div>
-        </div>
-        <div class="feature">
-          <span class="feature__icon"><svg width="24" height="24"><use href="#i-card"/></svg></span>
-          <div><h3>Emergency Card</h3><p>Share key details by a link that expires after 1 hour, 24 hours or 7 days.</p><p class="small">Toju is not an emergency service. In an emergency, call your local emergency number.</p></div>
-        </div>
-        <div class="feature">
-          <span class="feature__icon"><svg width="24" height="24"><use href="#i-pdf"/></svg></span>
-          <div><h3>Ready for the next doctor</h3><p>Download your records as a clean PDF before an appointment.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="trust" id="privacy">
-    <div class="wrap trust__grid">
-      <div>
-        <h2>Your health information. Your decision.</h2>
-        <p class="lede" style="margin-top:16px">We built Toju for families who need to trust it first. Read the full <a href="/privacy.html">privacy policy</a>.</p>
-      </div>
-      <ul>
-        <li><svg width="20" height="20"><use href="#i-check"/></svg><span><b>Stored in Canada.</b> Encrypted in transit and at rest.</span></li>
-        <li><svg width="20" height="20"><use href="#i-check"/></svg><span><b>You own your record.</b> Nobody sees it unless you approve them, and you can remove access at any time.</span></li>
-        <li><svg width="20" height="20"><use href="#i-check"/></svg><span><b>Read on our own servers.</b> Optional AI help reads text only, with names removed, and only when you switch it on.</span></li>
-        <li><svg width="20" height="20"><use href="#i-check"/></svg><span><b>Never sold.</b> No ads, and your health information never trains AI.</span></li>
-        <li><svg width="20" height="20"><use href="#i-check"/></svg><span><b>Coordination, not diagnosis.</b> Toju organises information. Your doctors make the decisions.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="vision" id="vision">
-    <div class="wrap">
-      <h2>Affordable care at your fingertips.</h2>
-      <p class="lede">Our vision is to close the gaps in Africa's healthcare, so quality care is affordable, accessible and easy to navigate, no matter where you live, what you earn, or how far you are from the people you love. A health record you own is our first step, not our finish line.</p>
-      <blockquote class="vision__quote">
-        <p>“My mum in Nigeria saw a doctor who had none of her past results. From Toronto, I had nothing to send either. Toju is the record I wish we'd had.”</p>
-        <footer>Abolaji Ajeigbe, founder</footer>
-      </blockquote>
-    </div>
-  </section>
-
-  <section class="section section--leaf" id="partners">
-    <div class="wrap">
-      <div class="section__head">
-        <h2>Build it with us</h2>
-        <p class="lede">We're starting with a closed beta in Nigeria and Canada, and looking for a few partners.</p>
-      </div>
-      <div class="partners">
-        <div class="partner">
-          <h3>Clinics, insurers and community groups</h3>
-          <p>Offer Toju free to the people you serve during our pilot. They own their records; you help them get started.</p>
-          <a href="mailto:abolaji@toju.health?subject=Partnering%20with%20Toju">Talk to us about a pilot</a>
-        </div>
-        <div class="partner">
-          <h3>Funders and programs</h3>
-          <p>We're a Toronto-based health startup building with families in Canada and Nigeria. Ask us for our deck.</p>
-          <a href="mailto:abolaji@toju.health?subject=Toju%20Health%20deck">Request our deck</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="join" id="join">
-    <div class="wrap join__inner">
-      <div>
-        <h2>Join the closed beta</h2>
-        <p class="lede">We're inviting people in small groups from early 2027. Toju is free during the beta.</p>
-      </div>
-      <form class="form" id="waitlistForm">
-        <div class="form__grid">
-          <label class="field field--full">Email
-            <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
-          </label>
-          <label class="field">Where do you live?
-            <select name="lives_in" required>
-              <option value="" disabled selected>Choose one</option>
-              <option>Nigeria</option>
-              <option>Canada</option>
-              <option>United States</option>
-              <option>United Kingdom</option>
-              <option>Somewhere else</option>
-            </select>
-          </label>
-          <label class="field">Whose health will you manage?
-            <select name="cares_for" required>
-              <option value="" disabled selected>Choose one</option>
-              <option>Myself</option>
-              <option>A parent</option>
-              <option>A grandparent</option>
-              <option>Another relative</option>
-              <option>Someone else</option>
-            </select>
-          </label>
-          <label class="field">Where do they live?
-            <select name="cares_for_location" required>
-              <option value="" disabled selected>Choose one</option>
-              <option>Nigeria</option>
-              <option>Ghana</option>
-              <option>Kenya</option>
-              <option>Canada</option>
-              <option>Somewhere else</option>
-            </select>
-          </label>
-          <label class="field">How did you hear about Toju?
-            <select name="heard_from" required>
-              <option value="" disabled selected>Choose one</option>
-              <option>Instagram</option>
-              <option>LinkedIn</option>
-              <option>A friend or family member</option>
-              <option>Church or community group</option>
-              <option>An event</option>
-              <option>Somewhere else</option>
-            </select>
-          </label>
-        </div>
-        <button type="submit" class="btn btn--primary">Join the beta</button>
-        <p class="form__status" id="waitlistStatus" role="status" aria-live="polite"></p>
-        <p class="small">We'll only email you about beta access and launch, and you can unsubscribe at any time. See our <a href="/privacy.html">privacy policy</a>.</p>
-      </form>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="wrap">
-      <div class="section__head"><h2>Questions</h2></div>
-      <div class="faq">
-        <details>
-          <summary>Is Toju a medical diagnosis tool?</summary>
-          <p>No. Toju organises the records you already have. It never interprets results or suggests treatment; your doctors make the decisions.</p>
-        </details>
-        <details>
-          <summary>Who can see my health information?</summary>
-          <p>Only you, and the people you approve. Being related to someone doesn't give them access. You can see who has access and remove anyone at any time.</p>
-        </details>
-        <details>
-          <summary>How is AI used?</summary>
-          <p>Toju reads your documents on its own servers. AI help is optional and off by default: if you switch it on for a document, only its text is sent, with names and contact details removed first. Photos and files are never sent to an AI company, and your information never trains AI.</p>
-        </details>
-        <details>
-          <summary>Where is my information stored?</summary>
-          <p>In Canada, encrypted in transit and at rest. Our <a href="/privacy.html">privacy policy</a> explains how this applies to people in Nigeria and Canada.</p>
-        </details>
-        <details>
-          <summary>Which countries does Toju work in?</summary>
-          <p>Toju is built for Africans and their families, wherever they live. Our closed beta starts with people in Nigeria and Canada, including families coordinating care between the two.</p>
-        </details>
-        <details>
-          <summary>What will it cost?</summary>
-          <p>Toju is free during the beta. We'll set pricing with feedback from the people using it, and keep a free option for managing your own record.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__inner">
-      <div>
-        <a href="#top" class="logo">
-          <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#E2B44B"/><path d="M12 15.5H28M20 15.5V29M15 29H25" stroke="#0E3B34" stroke-width="3.2" stroke-linecap="round"/></svg>
-          Toju <span>Health</span>
-        </a>
-        <p style="margin-top:12px; max-width:30em">Toju is inspired by the Yoruba concept of caring for or looking after someone. Affordable care at your fingertips.</p>
-      </div>
-      <nav class="footer__links" aria-label="Footer">
-        <a href="#how">How it works</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#partners">Partners</a>
-        <a href="mailto:abolaji@toju.health">Contact</a>
-        <a href="/privacy.html">Privacy policy</a>
-        <a href="/terms.html">Terms of use</a>
-      </nav>
-    </div>
-    <div class="footer__base">
-      <span>© <span id="year"></span> Toju Health. Toronto, Canada.</span>
-      <span>Coordination, not diagnosis.</span>
+    <div class="hero__media">
+      <img src="/assets/toju-hero-960.webp" srcset="/assets/toju-hero-640.webp 640w, /assets/toju-hero-960.webp 960w" sizes="(max-width: 900px) 100vw, 46vw" width="960" height="941" alt="An older woman and her adult daughter look at a phone together and smile" fetchpriority="high">
     </div>
   </div>
-</footer>
+</section>
 
-<script src="script.js"></script>
+<section class="benefits" aria-label="What Toju helps with">
+  <div class="wrap benefits__grid">
+    <div class="benefit">
+      <svg class="icon" width="28" height="28"><use href="#i-records"/></svg>
+      <h2 class="h4">Organized health records</h2>
+      <p>Keep important medical information together.</p>
+    </div>
+    <div class="benefit">
+      <svg class="icon" width="28" height="28"><use href="#i-people"/></svg>
+      <h2 class="h4">Connected families</h2>
+      <p>Coordinate care across distance.</p>
+    </div>
+    <div class="benefit">
+      <svg class="icon" width="28" height="28"><use href="#i-key"/></svg>
+      <h2 class="h4">Your information, your choice</h2>
+      <p>Manage access to your health information.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section showcase">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <h2>Your health. Your family. One place.</h2>
+      <p class="lede">Everything important, within reach.</p>
+    </div>
+    <div class="devices">
+      <figure class="device">
+        <div class="device__frame"><div class="device__screen"><img src="/assets/toju-family-access-320.webp" width="322" height="638" alt="Toju family access screen listing people with view and edit or view-only access, for a sample profile" loading="lazy"></div></div>
+        <figcaption><b>Connect</b>Coordinate care with people you trust.</figcaption>
+      </figure>
+      <figure class="device device--main">
+        <div class="device__frame"><div class="device__screen"><img src="/assets/toju-timeline-560.webp" srcset="/assets/toju-timeline-360.webp 360w, /assets/toju-timeline-560.webp 560w" sizes="(max-width: 760px) 260px, 320px" width="560" height="1272" alt="Toju health timeline showing lab results, a clinic visit and a prescription in date order, for a sample profile" loading="lazy"></div></div>
+        <figcaption><b>Organize</b>Your health history in one place.</figcaption>
+      </figure>
+      <figure class="device">
+        <div class="device__frame"><div class="device__screen"><img src="/assets/toju-emergency-card-560.webp" srcset="/assets/toju-emergency-card-360.webp 360w, /assets/toju-emergency-card-560.webp 560w" sizes="260px" width="560" height="1231" alt="Toju Emergency Card for a sample profile, with blood type, allergies, conditions, medicines and emergency contacts" loading="lazy"></div></div>
+        <figcaption><b>Be prepared</b>Keep essential health information within reach.</figcaption>
+      </figure>
+    </div>
+    <p class="center"><a href="/product" class="btn btn--secondary">Explore the product</a></p>
+  </div>
+</section>
+
+<section class="section section--ivory">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Built for people. Designed around care.</h2>
+    </div>
+    <div class="paths">
+      <article class="path">
+        <img src="/assets/toju-caregiver-700.webp" srcset="/assets/toju-caregiver-480.webp 480w, /assets/toju-caregiver-700.webp 700w" sizes="(max-width: 760px) 100vw, 560px" width="700" height="464" alt="A man reviews information on his laptop at home" loading="lazy">
+        <div class="path__body">
+          <h3>Individuals and families</h3>
+          <p>Stay informed, organized and connected to the people you care for.</p>
+          <a href="/product" class="link">Explore Toju</a>
+        </div>
+      </article>
+      <article class="path">
+        <img src="/assets/toju-healthcare-partner-700.webp" srcset="/assets/toju-healthcare-partner-480.webp 480w, /assets/toju-healthcare-partner-700.webp 700w" sizes="(max-width: 760px) 100vw, 560px" width="700" height="464" alt="A doctor with a tablet talks with an older patient" loading="lazy">
+        <div class="path__body">
+          <h3>Healthcare organizations</h3>
+          <p>Help patients maintain accessible health information beyond the consultation.</p>
+          <a href="/partners" class="link">Partner with us</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section trustline">
+  <div class="wrap trustline__grid">
+    <svg class="trustline__icon" width="56" height="56" aria-hidden="true"><use href="#i-key"/></svg>
+    <div>
+      <h2>Your information. Your choice.</h2>
+      <p class="lede">We believe individuals should have meaningful visibility and control over their health information and who can access it.</p>
+      <a href="/trust" class="link">Our approach to privacy and trust</a>
+    </div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="wrap vision__inner">
+    <h2>Affordable care at your fingertips.</h2>
+    <p class="lede">Building towards a more connected, accessible and affordable healthcare future across Africa.</p>
+    <a href="/about" class="btn btn--light">Discover our vision</a>
+  </div>
+</section>
+
+<section class="section join" id="waitlist">
+  <div class="wrap join__grid">
+    <div>
+      <h2>A better way to stay connected to care.</h2>
+      <p class="lede">Be part of the Toju beta and help shape the future of family health coordination.</p>
+    </div>
+    <form class="form" id="waitlistForm" novalidate>
+      <div class="form__grid">
+        <div class="field field--full">
+          <label for="w-email">Email address</label>
+          <input id="w-email" type="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="w-lives">Country of residence</label>
+          <select id="w-lives" name="lives_in" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Nigeria</option><option>Canada</option><option>United States</option><option>United Kingdom</option><option>Somewhere else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="w-for">Who will you use Toju for?</label>
+          <select id="w-for" name="cares_for" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Myself</option><option>A loved one</option><option>Both</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="w-where">Where does your loved one live? <span class="optional">(optional)</span></label>
+          <select id="w-where" name="cares_for_location">
+            <option value="" selected>Choose one</option>
+            <option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>Canada</option><option>Somewhere else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="w-heard">How did you hear about us? <span class="optional">(optional)</span></label>
+          <select id="w-heard" name="heard_from">
+            <option value="" selected>Choose one</option>
+            <option>Instagram</option><option>LinkedIn</option><option>A friend or family member</option><option>Church or community group</option><option>An event</option><option>Somewhere else</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Join the beta</button>
+      <p class="form__status" id="waitlistStatus" role="status" aria-live="polite"></p>
+      <p class="form__note">We add people in small groups and will email you when your place is ready. We only use your email for beta updates. <a href="/privacy">Privacy policy</a></p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a href="/" class="logo logo--light" aria-label="Toju Health home"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#163A47"/><path d="M12 15.5H28M20 15.5V29M15 29H25" stroke="#E8C468" stroke-width="3.2" stroke-linecap="round"/></svg><span class="logo__word">Toju <span>Health</span></span></a>
+      <p>Building a more connected and accessible healthcare future.</p>
+      <p class="footer__small">Toju is inspired by the Yoruba concept of caring for or looking after someone.</p>
+    </div>
+    <nav class="footer__col" aria-label="Company">
+      <h2>Company</h2>
+      <a href="/product">Product</a>
+      <a href="/partners">Partners</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer__col" aria-label="Trust">
+      <h2>Trust</h2>
+      <a href="/trust">Trust and privacy</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of use</a>
+    </nav>
+    <div class="footer__col">
+      <h2>Get in touch</h2>
+      <a href="mailto:abolaji@toju.health">abolaji@toju.health</a>
+      <span>Toronto, Canada</span>
+      <a href="https://www.linkedin.com/company/toju-health/">LinkedIn</a>
+      <a href="https://www.instagram.com/tojuhealth/">Instagram</a>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <span>© <span id="year">2026</span> Toju Health</span>
+    <span>Toju organizes health information. It does not provide medical advice or emergency services.</span>
+  </div>
+</footer>
+<script src="/script.js" defer></script>
 </body>
 </html>
