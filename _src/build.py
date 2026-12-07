@@ -130,7 +130,6 @@ def header(slug):
     <a href="/" class="logo" aria-label="Toju Health home">{LOGO.format(s=34)}<span class="logo__word">Toju <span>Health</span></span></a>
     <nav class="nav__menu" id="navMenu" aria-label="Main">
 {links}
-      <a href="{APP}" class="nav__signin">Sign in</a>
       <a href="/#waitlist" class="btn btn--primary nav__join">Join the beta</a>
     </nav>
     <button class="nav__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
@@ -164,7 +163,6 @@ def footer():
       <h2>Get in touch</h2>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <span>Toronto, Canada</span>
-      <a href="{APP}">Sign in to Toju</a>
       <a href="{LINKEDIN}">LinkedIn</a>
       <a href="{INSTAGRAM}">Instagram</a>
     </div>
