@@ -196,6 +196,9 @@ p{ margin:0; }
 
 /* ---------- problem ---------- */
 .problem{ padding: 90px 0; background: var(--paper); }
+.vision{ padding: 90px 0; background: var(--paper); }
+.vision__head{ display:block; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); font-weight:600; }
+.vision__text{ margin-top: 12px; font-family: var(--font-display); font-size: 19px; line-height: 1.5; color: var(--ink); }
 .stat-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 48px; }
 .stat-card{ background: var(--white); border-radius: var(--radius); padding: 28px 24px; text-align:center; }
 .stat-card--lead{ box-shadow: var(--shadow); }
