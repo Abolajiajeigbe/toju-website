@@ -1,4 +1,4 @@
-// Toju Health — site interactions (no tracking, no third-party scripts)
+// Toju Health — site interactions (no third-party scripts, cookies or ad pixels)
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
@@ -28,6 +28,42 @@ function validate(form) {
   return first;
 }
 
+// Campaign tracking — first-party only. If the visitor arrived on a link with
+// utm_* parameters, keep them in this tab's sessionStorage so they survive
+// moving between pages, and send them with the waitlist sign-up. Nothing is
+// sent anywhere else: no cookies, no pixels, no third-party scripts. A visit
+// with no campaign link is recorded as source "unknown".
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+const UTM_STORE = 'toju_campaign';
+
+function cleanUtm(value) {
+  // Lower case, single spaces, no control characters, at most 100 characters.
+  return value.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 100);
+}
+
+function readCampaign() {
+  try {
+    return JSON.parse(sessionStorage.getItem(UTM_STORE) || '{}') || {};
+  } catch (err) {
+    return {};
+  }
+}
+
+(function captureCampaign() {
+  const params = new URLSearchParams(window.location.search);
+  const found = {};
+  UTM_KEYS.forEach((key) => {
+    const value = cleanUtm(params.get(key) || '');
+    if (value) found[key] = value;
+  });
+  if (!Object.keys(found).length) return;        // keep what this tab already has
+  try {
+    sessionStorage.setItem(UTM_STORE, JSON.stringify(found));   // newest campaign link wins
+  } catch (err) {
+    // Storage blocked (some private modes): the sign-up still works, as "unknown".
+  }
+})();
+
 // Beta waitlist — sends to the waitlist table in the Canadian Supabase project.
 // The publishable key is safe in client code: Row Level Security allows
 // anonymous inserts into `waitlist` only. Never put the service_role key here.
@@ -47,7 +83,8 @@ waitlist?.addEventListener('submit', async (e) => {
     bad.focus();
     return;
   }
-  const email = waitlist.email.value.trim();
+  const email = waitlist.email.value.trim().toLowerCase();
+  const campaign = readCampaign();
   const button = waitlist.querySelector('button[type="submit"]');
   button.disabled = true;
   wStatus.textContent = 'Adding you to the list…';
@@ -66,15 +103,18 @@ waitlist?.addEventListener('submit', async (e) => {
         lives_in: waitlist.lives_in.value || null,
         cares_for: waitlist.cares_for.value || null,
         cares_for_location: waitlist.cares_for_location.value || null,
-        heard_from: waitlist.heard_from.value || null
+        heard_from: waitlist.heard_from.value || null,
+        utm_source: campaign.utm_source || 'unknown',
+        utm_medium: campaign.utm_medium || null,
+        utm_campaign: campaign.utm_campaign || null,
+        utm_content: campaign.utm_content || null
       })
     });
 
-    if (res.ok) {
-      wStatus.textContent = `You're on the list. We'll email ${email} when your beta place is ready.`;
-      waitlist.reset();
-    } else if (res.status === 409) {
-      wStatus.textContent = `${email} is already on the list. We'll email you when your beta place is ready.`;
+    // A new sign-up and a repeat (409) get the same message, so the form never
+    // reveals whether an address is already on the list.
+    if (res.ok || res.status === 409) {
+      wStatus.textContent = `Thank you, you're on the list. We'll email ${email} when your beta place is ready.`;
       waitlist.reset();
     } else {
       wStatus.textContent = "We couldn't add you just now. Please try again in a moment.";
